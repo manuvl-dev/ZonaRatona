@@ -1,6 +1,6 @@
 // En producción el frontend y la API comparten origen (nginx redirige /api al backend).
 // En desarrollo, vite redirige /api a http://localhost:8080. Se puede cambiar con VITE_API_URL.
-export const API_URL = import.meta.env.VITE_API_URL || '/api';
+export const API_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 export const KEY_SESION = 'zr_sesion';
 
