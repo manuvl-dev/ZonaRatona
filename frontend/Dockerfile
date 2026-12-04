@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 # Por defecto la app llama a /api (mismo origen). Para otra URL: --build-arg VITE_API_URL=https://api.midominio.cl/api
-ARG VITE_API_URL=/api
+ARG VITE_API_URL=/api/v1
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
