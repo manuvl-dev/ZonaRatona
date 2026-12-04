@@ -1,0 +1,23 @@
+# Solo se necesitan pom.xml y src/ para construir la imagen
+target
+.git
+.gitignore
+.dockerignore
+Dockerfile
+
+# IDEs
+.idea
+*.iml
+.vscode
+.settings
+.project
+.classpath
+
+# Variables de entorno / secretos (se pasan en tiempo de ejecución, nunca dentro de la imagen)
+.env
+.env.*
+!.env.example
+# Sistema y logs
+*.log
+.DS_Store
+Thumbs.db

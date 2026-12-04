@@ -1,0 +1,12 @@
+ZonaRatona- DSY1104 Desarrollo Fullstack II - Grupo 3
+Integrantes: Fabian Grez, Lucas Gajardo, Manuel Vargas
+
+URL de la aplicacion en AWS:   http://<IP-PUBLICA-O-DNS-DE-EC2>
+Swagger UI (API):              http://<IP-PUBLICA-O-DNS-DE-EC2>/api/swagger-ui.html
+Repositorio GitHub frontend:   https://github.com/<usuario>/<repo-frontend>
+Repositorio GitHub backend:    https://github.com/<usuario>/<repo-backend>
+
+Cuenta administrador:          admin / Admin123
+Cuenta cliente:                lvial / User123
+
+(Reemplazar los valores entre <> despues de desplegar.)

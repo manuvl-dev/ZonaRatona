@@ -1,0 +1,19 @@
+# Build de Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Variables de entorno / secretos
+.env
+.env.*
+!.env.example
+# Sistema y logs
+*.log
+.DS_Store
+Thumbs.db
