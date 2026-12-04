@@ -1,4 +1,4 @@
-import { api, ApiError, KEY_SESION } from './api';
+import { api, ApiError, KEY_SESION, API_URL } from './api';
 
 describe('api (cliente REST con JWT)', () => {
   let llamadas;
@@ -19,7 +19,7 @@ describe('api (cliente REST con JWT)', () => {
     sessionStorage.setItem(KEY_SESION, JSON.stringify({ usuario: 'admin', accessToken: 'abc' }));
     simularFetch([{ status: 200, cuerpo: [] }]);
     await api('/productos');
-    expect(llamadas[0].url).toBe('/api/productos');
+    expect(llamadas[0].url).toBe(`${API_URL}/productos`);
     expect(llamadas[0].opciones.headers.Authorization).toBe('Bearer abc');
   });
 
@@ -63,7 +63,7 @@ describe('api (cliente REST con JWT)', () => {
     ]);
     const datos = await api('/ordenes');
     expect(datos).toEqual([{ id: 1 }]);
-    expect(llamadas[1].url).toBe('/api/auth/refresh');
+    expect(llamadas[1].url).toBe(`${API_URL}/auth/refresh`);
     expect(llamadas[2].opciones.headers.Authorization).toBe('Bearer nuevo');
     expect(JSON.parse(sessionStorage.getItem(KEY_SESION)).accessToken).toBe('nuevo');
   });

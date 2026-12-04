@@ -1,4 +1,5 @@
 import usuariosService from './usuariosService';
+import { API_URL } from './api';
 import { simularFetch } from '../../test/utils';
 
 describe('usuariosService', () => {
@@ -33,7 +34,7 @@ describe('usuariosService', () => {
     const r = await usuariosService.actualizar(3, sinClave);
     expect(r.ok).toBeTrue();
     expect(llamadas[0].metodo).toBe('PATCH');
-    expect(llamadas[0].url).toBe('/api/usuarios/3');
+    expect(llamadas[0].url).toBe(`${API_URL}/usuarios/3`);
     expect(llamadas[0].cuerpo.clave).toBeUndefined();
   });
 

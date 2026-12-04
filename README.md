@@ -48,6 +48,7 @@ cd backend  && mvn test      # JUnit 5 + MockMvc (JwtServiceTest, ApiIntegration
 ```
 
 ## API REST (resumen)
+Base de todas las rutas: `/api/v1` (por ejemplo `POST /api/v1/auth/login`). Las rutas de la tabla van relativas a esa base.
 Documentación interactiva en `/api/swagger-ui.html` (botón **Authorize** para pegar el token).
 
 | Recurso | Acceso |

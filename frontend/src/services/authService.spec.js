@@ -1,5 +1,5 @@
 import authService from './authService';
-import { KEY_SESION } from './api';
+import { KEY_SESION, API_URL } from './api';
 import { simularFetch } from '../../test/utils';
 
 describe('authService', () => {
@@ -15,7 +15,7 @@ describe('authService', () => {
     const llamadas = simularFetch([{ status: 200, cuerpo: respuestaLogin }]);
     const r = await authService.login('admin', 'Admin123');
     expect(r.ok).toBeTrue();
-    expect(llamadas[0].url).toBe('/api/auth/login');
+    expect(llamadas[0].url).toBe(`${API_URL}/auth/login`);
     expect(llamadas[0].cuerpo).toEqual({ identificador: 'admin', clave: 'Admin123' });
     const sesion = authService.sesionActual();
     expect(sesion.usuario).toBe('admin');

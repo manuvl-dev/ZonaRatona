@@ -1,4 +1,5 @@
 import ordenesService, { COSTO_ENVIO } from './ordenesService';
+import { API_URL } from './api';
 import { simularFetch } from '../../test/utils';
 
 describe('ordenesService', () => {
@@ -13,7 +14,7 @@ describe('ordenesService', () => {
     });
     expect(orden.estado).toBe('pagada');
     expect(llamadas[0].metodo).toBe('POST');
-    expect(llamadas[0].url).toBe('/api/ordenes');
+    expect(llamadas[0].url).toBe(`${API_URL}/ordenes`);
     expect(llamadas[0].cuerpo.items).toEqual([{ productoId: 1, cantidad: 2 }]);
     expect(llamadas[0].cuerpo.numeroTarjeta).toBe('4242424242424242');
     expect(llamadas[0].cuerpo.total).toBeUndefined();
@@ -22,7 +23,7 @@ describe('ordenesService', () => {
   it('delUsuario filtra por usuarioId', async () => {
     const llamadas = simularFetch([{ status: 200, cuerpo: [] }]);
     await ordenesService.delUsuario(5);
-    expect(llamadas[0].url).toBe('/api/ordenes?usuarioId=5');
+    expect(llamadas[0].url).toBe(`${API_URL}/ordenes?usuarioId=5`);
   });
 
   it('actualizarEstado usa PATCH con el nuevo estado', async () => {
